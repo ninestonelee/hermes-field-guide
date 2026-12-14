@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hermes Desktop × VPS | 자동화 활용 가이드</title>
+<meta name="description" content="쇼핑쇼츠 제작부터 야간 개발까지, 10가지 사례로 살펴보는 Hermes Desktop과 VPS 연동 방법">
+<style>
+*{box-sizing:border-box}html{background:#0b111a;color:#f1f5fa;scroll-padding-top:20px}body{margin:auto;max-width:1100px;padding:0 5%;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:22px 0;border-bottom:1px solid #283440;font-size:14px}b,small,a{color:#67e7c5}a{text-decoration:none}a:hover{text-decoration:underline}nav a{color:#c1ccda}small{font:600 12px monospace;letter-spacing:1.4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1.19;margin:18px 0}h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.045em;margin:6px 0 20px}p{color:#b5c2d1}section{padding:44px 0;border-bottom:1px solid #283440}.hero,.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.hero{padding:60px 0}.hero p{max-width:400px}.diagram,article,details{background:#131e2b;border:1px solid #293948;border-radius:18px;padding:22px}.diagram{background:radial-gradient(ellipse at top,#1b3440,transparent 75%),#111c29;text-align:center;padding:16px}.diagram svg{display:block;width:100%}.diagram p,footer{font-size:14px}em{color:#ffbc79;font-style:normal}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}button{font:inherit;font-size:15px;background:transparent;color:#c5d2e0;border:1px solid #364656;border-radius:24px;min-height:44px;padding:8px 16px;cursor:pointer}button[aria-pressed=true]{background:#67e7c5;color:#092321;font-weight:bold;border-color:transparent}button:hover{border-color:#67e7c5}article{padding:clamp(18px,4vw,36px)}h3{font-size:23px;letter-spacing:-.04em;margin:6px 0 18px}.pair{align-items:stretch;gap:12px}.pair div{background:#0d1621;padding:18px;border-radius:12px}.pair p{margin-top:6px}.gate{margin-top:18px}.gate em{margin-right:10px}aside{margin:18px 0 0;padding-left:16px;border-left:3px solid #ffbc79;color:#cad6e3}details{margin:10px 0;padding:0 18px;border-radius:12px}summary{cursor:pointer;padding:16px 0;font-weight:600}details p{padding-bottom:18px}li{padding:7px 0}ol{padding-left:22px}footer{color:#96a9bd;padding:32px 0 60px}footer a{display:inline-block;padding:12px 14px 12px 0}
+@media(max-width:740px){.hero,.pair{grid-template-columns:1fr}.hero,section{padding:32px 0}header{font-size:13px}nav{gap:12px}.choices{display:grid;grid-template-columns:1fr 1fr}button{padding:7px 3px;font-size:14px;border-radius:10px}.diagram{padding:12px 6px}.diagram p{font-size:13px}.pair div{padding:14px}h3{font-size:21px}}
+</style>
+<header><strong><b>◈</b> HERMES LAB</strong><nav><a href="#cases">활용 사례</a><a href="#link">연동</a><a href="#refs">출처</a></nav></header>
+<main><section class="hero"><div><small>FIELD GUIDE &nbsp; / &nbsp; 01</small><h1>VPS가 찾고,<br><b>Mac이 만듭니다.</b></h1><p>Hermes Desktop에서 두 에이전트를 관리하세요. 상시 조사부터 영상 제작까지, 10가지 업무별로 역할을 나눠 봤습니다.</p></div>
+<div class="diagram"><svg viewBox="0 0 360 243" role="img" aria-label="Hermes Desktop은 VPS와 Mac에 각각 연결됩니다. 두 기기 사이 작업 전달은 별도 구성합니다.">
+<g stroke="#67e7c5" stroke-width="1.6" fill="none"><path d="M180 49V74H79V102M180 74H281V102"/><circle cx="180" cy="74" r="4" fill="#67e7c5"/><rect x="87" y="6" width="186" height="43" rx="11" fill="#10252c"/>
+<g fill="#152f38"><rect x="42" y="103" width="74" height="23" rx="5"/><rect x="42" y="131" width="74" height="23" rx="5"/><path d="M52 114h26m-26 28h26"/><circle cx="103" cy="114" r="2"/><circle cx="103" cy="142" r="2"/></g>
+<rect x="246" y="103" width="70" height="45" rx="5"/><path d="M237 149h88l-6 6h-76zM266 118l8 7-8 7m13 0h13"/>
+<path stroke="#ffbc79" stroke-dasharray="4 4" d="M123 130H230"/></g>
+<g text-anchor="middle" fill="#eff6ff" font-size="16" font-weight="600"><text x="180" y="33">Hermes Desktop</text><text x="79" y="181">VPS Hermes</text><text x="281" y="181">Mac Hermes</text></g>
+<g text-anchor="middle" font-size="13" fill="#b8c9db"><text x="79" y="204">조사 · 예약 · 알림</text><text x="281" y="204">제작 · 실행 · 검수</text><text x="178" y="120" fill="#ffbc79">작업 전달</text><text x="41" y="65">SSH</text><text x="311" y="65">Local</text></g></svg><p><b>━ 기본 연결</b>　 <em>┄ 별도 연동 필요</em></p></div></section>
+<section id="cases"><small>01 / USE CASES</small><h2>어떤 일을 맡길까요?</h2><div class="choices"></div><article aria-live="polite"></article>
+<aside>각 사례는 구현 제안입니다. Desktop에 두 기기를 등록해도 파일과 메모리는 자동으로 공유되지 않습니다. Mac이 잠들어 있으면 로컬 작업은 깨어날 때까지 대기하도록 설계하세요.</aside></section>
+<section id="link"><small>02 / SETUP</small><h2>두 기기를 연결하는 순서</h2>
+<ol><li><b>Desktop에 기기 등록</b><p>Settings → Machines에서 로컬 Mac과 SSH 접속이 가능한 VPS를 추가합니다. 각 기기에서 작업 폴더와 프로필을 확인하세요.</p></li>
+<li><b>VPS 예약 작업 테스트</b><p>상시 실행할 Gateway에 조사 작업을 예약하고 Telegram으로 테스트 결과를 받습니다. Desktop을 닫은 뒤에도 도착하는지 확인하세요.</p></li>
+<li><b>작업 전달 방식 선택</b><p>아래 세 가지 중 하나로 시작하세요. Mac의 작업 처리 프로그램은 허용된 작업만 실행하고 같은 요청을 두 번 처리하지 않도록 구성합니다.</p></li></ol>
+<details open><summary>파일로 시작하기 · Dropbox</summary><p>VPS에서 Dropbox API로 상품 URL과 작업 번호를 저장합니다. Mac이 전용 폴더를 확인해 요청을 처리하고 결과 파일을 올립니다. 동기화에 시간이 걸릴 수 있어 소량 제작에 적합합니다.</p></details>
+<details><summary>즉시 실행하기 · Tailscale과 내부 API</summary><p>사설망에서 인증된 요청으로 Mac에 렌더링을 맡기고 작업 번호로 진행 상태를 조회합니다. 임의의 명령을 실행하는 기능은 열어 두지 마세요.</p></details>
+<details><summary>여러 작업 관리하기 · Supabase</summary><p>요청, 담당 기기, 승인 여부, 재시도 횟수를 한곳에 기록합니다. 작업을 한 기기만 가져가도록 처리하고 결과물은 접근이 제한된 저장소에 둡니다.</p></details>
+</section></main>
+<footer id="refs"><strong>근거 자료 및 사용자 사례</strong><br>
+<a href="https://hermesagent.com/docs/user-guide/multi-connection-desktop">여러 기기 연결 ↗</a><a href="https://hermesagent.com/docs/user-guide/features/computer-use">화면 조작 ↗</a><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/guides/automate-with-cron.md">예약 작업 ↗</a><a href="https://github.com/NousResearch/hermes-agent/issues/90424">원격 파일 오류 사례 ↗</a>
+<p>독립적으로 작성한 활용 가이드입니다. 실제 연결과 실행은 설치 버전 및 호스팅 환경에 따라 달라집니다.</p></footer>
+<script>
+const cases=[
+['쇼핑쇼츠','상품 링크에서 쇼츠 시안까지','매일 아침 상품 후보 5개를 추려 Telegram으로 보냅니다. 선택한 상품의 정보와 대본 초안을 전달합니다.','사용 허가를 받은 영상에 음성과 자막을 더해 30초짜리 시안 두 편을 만들고 미리보기를 보냅니다.','유료 생성 전 예산을 확인하고 게시 전 영상과 광고 표시를 검수합니다.'],
+['AI 비서','외출 중에도 업무 요청하기','Telegram 요청을 받아 마감일과 작업 번호를 기록하고 완료 시 알려 줍니다.','지정한 폴더에서 자료를 찾아 회의용 요약본을 저장합니다.','외부로 문서를 보내기 전 수신자와 첨부 파일을 확인합니다.'],
+['유튜브 분석','평소보다 빠르게 뜨는 영상 찾기','채널별로 게시 후 같은 시간이 지난 영상의 조회수를 비교해 급상승 후보를 알립니다.','후보의 도입부와 구성을 분석해 새로운 영상 기획안 세 개를 작성합니다.','조회수 비교 기간과 원본 출처를 확인합니다.'],
+['지식 관리','하루치 메모를 프로젝트별로 정리하기','수집함의 링크와 메모를 주제별로 묶고 중복 후보를 표시합니다.','관련 노트를 찾아 새 요약과 원문 링크를 프로젝트별로 저장합니다.','기존 노트를 합치거나 삭제하기 전에 변경 목록을 확인합니다.'],
+['야간 개발','밤에 맡기고 아침에 검토하기','개발 요청을 작업 목록으로 정리하고 아침에 성공과 실패를 구분해 보고합니다.','별도 브랜치에서 Codex로 수정한 뒤 테스트 결과와 변경 내역을 저장합니다.','코드 병합과 배포는 검토 후 진행합니다.'],
+['뉴스 브리핑','아침마다 업계 소식 받기','지정한 매체에서 새 기사를 모아 중복을 덜고 원문 링크를 전달합니다.','핵심 뉴스 세 건을 골라 발표용 요약과 카드뉴스 초안을 만듭니다.','발행일과 원문 인용을 확인합니다.'],
+['블로그','검색 주제를 글 초안으로 만들기','관심 키워드의 변화와 자주 등장하는 질문을 모읍니다.','기존 글과 겹치는 부분을 확인하고 실제 경험을 추가할 자리를 표시한 초안을 작성합니다.','사실관계와 이미지 이용 권한을 확인한 뒤 발행합니다.'],
+['지원사업','신청할 만한 공고만 선별하기','공고의 지역, 업종, 마감일을 기준으로 후보를 추려 알립니다.','로컬 회사 자료를 바탕으로 제출 서류 목록과 사업계획서 초안을 만듭니다.','공고 원문에서 자격 요건을 확인하고 직접 제출합니다.'],
+['강의 제작','반복 질문으로 실습 교안 만들기','개인정보를 제거한 질문을 묶어 자주 막히는 단계를 찾습니다.','해당 단계를 설명하는 예제와 실습지, 정답지를 만듭니다.','수강생 정보 노출 여부와 예제 실행 결과를 확인합니다.'],
+['장애 감시','멈춘 작업을 놓치지 않기','작업별 마지막 응답 시간을 확인하고 지연이 기준을 넘으면 알립니다.','오류 기록을 모아 원인을 정리하고 중복 위험이 없는 작업만 재시도합니다.','비용이 발생하거나 게시가 중복될 수 있는 작업은 직접 재개합니다.']]
+const list=document.querySelector('.choices')
+function show(i){const [name,title,vps,mac,check]=cases[i];Array.from(list.children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));document.querySelector('article').innerHTML=`<small>CASE ${String(i+1).padStart(2,'0')} / 10</small><h3>${title}</h3><div class="pair"><div><b>01　VPS Hermes</b><p>${vps}</p></div><div><b>02　Mac Hermes</b><p>${mac}</p></div></div><p class="gate"><em>사람이 확인할 일</em>${check}</p>`}
+cases.forEach(([name],i)=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>show(i);list.append(btn)});show(0)
+</script></html>
